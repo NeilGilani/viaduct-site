@@ -196,22 +196,42 @@ def build_index():
     open(os.path.join(OUT, "index.html"), "w").write(page)
 
 
-def numbers():
-    """The homepage's numbers strip. People comes from ~/Developer/viaduct-stats/stats.py
-    (it writes stats.json here, locally; only the rounded number is published)."""
-    people = "–"
+LIVE = "https://viaduct-pcb.github.io/"
+
+
+def _published(page, label):
+    """A number the deployed site already shows, e.g. "170+" before "people have added Viaduct".
+    Used only when this machine has no stats.json, so a build anywhere still shows the real count."""
     try:
-        mid = json.load(open(os.path.join(HERE, "stats.json")))["estimate"]["mid"]
+        text = urllib.request.urlopen(LIVE + page, timeout=10).read().decode("utf-8", "replace")
+        m = re.search(r"<dt[^>]*>([^<]+)</dt>\s*<dd>" + re.escape(label), text)
+        return m.group(1).strip() if m else None
+    except Exception:
+        return None
+
+
+def numbers():
+    """The site's numbers. People and new-this-week come from ~/Developer/viaduct-stats/stats.py
+    (it writes stats.json here, locally; only rounded summaries are published). Without stats.json,
+    they are read from the deployed site, so they never show as blank."""
+    people, week = None, None
+    try:
+        d = json.load(open(os.path.join(HERE, "stats.json")))
+        mid = d["estimate"]["mid"]
         people = "%d+" % (mid // 10 * 10) if mid >= 20 else str(mid)
-    except (OSError, ValueError, KeyError):
+        floor, share = d["assumptions"]["bot_floor"], d["assumptions"]["repeat"][1]
+        week = str(sum(int(round(max(0, x["users"] - floor) * share)) for x in d["days"][-7:]))
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
         pass
+    people = people or _published("", "people have added Viaduct") or "–"
+    week = week or _published("usage.html", "new in the last 7 days") or "–"
     try:
         stars = str(json.load(urllib.request.urlopen("https://api.github.com/repos/virajrungta/viaduct", timeout=10))["stargazers_count"])
     except Exception:
         stars = "–"
     nrel = sum(1 for line in open(os.path.join(PLUGIN, "RELEASES.md")) if line.startswith("| [V"))
     nblocks = len([k for k in json.load(open(os.path.join(PLUGIN, "data", "blocks.json"))) if not k.startswith("_")])
-    return {"{{people}}": people, "{{stars}}": stars, "{{nreleases}}": str(nrel), "{{nblocks}}": str(nblocks)}
+    return {"{{people}}": people, "{{week}}": week, "{{stars}}": stars, "{{nreleases}}": str(nrel), "{{nblocks}}": str(nblocks)}
 
 
 def _gh(path):

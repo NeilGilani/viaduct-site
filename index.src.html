@@ -4,7 +4,7 @@
 <div class="ribbon" aria-hidden="true"><canvas data-silk></canvas></div>
 <div class="container hero-grid">
 <div class="hero-copy">
-<p class="ticker">Viaduct <b>V{{version}}</b> · {{nreleases}} releases since launch · MIT license</p>
+<p class="ticker"><i class="live" aria-hidden="true"></i><b>{{people}} people</b> have added Viaduct to Claude Code<span class="sep">·</span><b>{{week}}</b> in the last 7 days</p>
 <h1 class="h1">PCB design for Claude Code. <span class="run">Describe a board in plain English, and get a checked KiCad project with the Gerbers, BOM and pick-and-place a factory needs.</span></h1>
 <div class="actions">
 <a class="btn arr" href="#install">Install for Claude Code</a>
@@ -116,11 +116,11 @@
 <section class="photo-band" aria-label="Viaduct in numbers">
 <img class="bg" data-scene="band" alt="" loading="lazy">
 <div class="container">
-<h2 class="h2">Open source, and in use.</h2>
+<h2 class="h2">Used by {{people}} people, and counting.</h2>
 <dl class="band-stats">
 <div><dt>{{people}}</dt><dd>people have added Viaduct</dd></div>
+<div><dt>{{week}}</dt><dd>new in the last 7 days</dd></div>
 <div><dt>{{nblocks}}</dt><dd>verified circuit blocks</dd></div>
-<div><dt>250+</dt><dd>part values with JLCPCB numbers</dd></div>
 <div><dt>{{nreleases}}</dt><dd>releases since launch</dd></div>
 </dl>
 <div class="scene-switch" role="group" aria-label="Scene: day, sunset or night">
@@ -183,7 +183,7 @@
 <div class="copy"><span class="pr">$</span><code id="c1">claude plugin marketplace add virajrungta/viaduct</code><button type="button" data-for="c1">Copy</button></div>
 <div class="copy"><span class="pr">$</span><code id="c2">claude plugin install viaduct@viaduct</code><button type="button" data-for="c2">Copy</button></div>
 </div>
-<p class="dev-note">Needs Claude Code, KiCad 9 and Java 21+. In the desktop app: Code tab, +, Plugins, Add plugin, marketplace <code>virajrungta/viaduct</code>.</p>
+<p class="dev-note"><b>{{people}} people</b> have added Viaduct this way. Needs Claude Code, KiCad 9 and Java 21+. In the desktop app: Code tab, +, Plugins, Add plugin, marketplace <code>virajrungta/viaduct</code>.</p>
 </div>
 </div>
 
@@ -226,7 +226,7 @@
 <!-- Stripe's closing CTA -->
 <section class="section cta">
 <div class="container two">
-<div><h2 class="h2">Ready to design a board?</h2>
+<div><h2 class="h2">Join the {{people}} people designing boards with Viaduct.</h2>
 <p class="side" style="margin-top:14px">Free and open source under the MIT license. Install it in two commands and describe your first board.</p>
 <div class="actions"><a class="btn arr" href="#install">Install for Claude Code</a><a class="btn ghost arr" href="docs/getting-started.html">Read the guide</a></div></div>
 <div class="cta-cols">
